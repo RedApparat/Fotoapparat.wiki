@@ -1,3 +1,5 @@
+You don't need to include Kotlin support to your own project. The library is supposed to work with both Kotlin and Java (since Kotlin compiles to the save JVM bytecode in the end).
+
 To configure `Fotoapparat` instance:
 
 ```java
