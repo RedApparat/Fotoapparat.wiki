@@ -10,7 +10,7 @@ Fotoapparat
     .photoSize(ResolutionSelectorsKt.highestResolution())   // we want to have the biggest photo possible
     .lensPosition(LensPositionSelectorsKt.back())       // we want back camera
     .focusMode(SelectorsKt.firstAvailable(  // (optional) use the first focus mode which is supported by device
-            FocusModeSelectorsKt.continuousFocus(),
+            FocusModeSelectorsKt. continuousFocusPicture(),
             FocusModeSelectorsKt.autoFocus(),        // in case if continuous focus is not available on device, auto focus will be used
             FocusModeSelectorsKt.fixed()             // if even auto focus is not available - fixed focus mode will be used
     ))
