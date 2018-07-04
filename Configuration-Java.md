@@ -7,22 +7,22 @@ Fotoapparat
     .with(context)  
     .into(cameraView)           // view which will draw the camera preview
     .previewScaleType(ScaleType.CENTER_CROP)  // we want the preview to fill the view  
-    .photoSize(highestResolution())   // we want to have the biggest photo possible
-    .lensPosition(back())       // we want back camera
-    .focusMode(firstAvailable(  // (optional) use the first focus mode which is supported by device
-            continuousFocus(),
-            autoFocus(),        // in case if continuous focus is not available on device, auto focus will be used
-            fixed()             // if even auto focus is not available - fixed focus mode will be used
+    .photoSize(ResolutionSelectorsKt.highestResolution())   // we want to have the biggest photo possible
+    .lensPosition(LensPositionSelectorsKt.back())       // we want back camera
+    .focusMode(SelectorsKt.firstAvailable(  // (optional) use the first focus mode which is supported by device
+            FocusModeSelectorsKt.continuousFocus(),
+            FocusModeSelectorsKt.autoFocus(),        // in case if continuous focus is not available on device, auto focus will be used
+            FocusModeSelectorsKt.fixed()             // if even auto focus is not available - fixed focus mode will be used
     ))
-    .flash(firstAvailable(      // (optional) similar to how it is done for focus mode, this time for flash
-            autoRedEye(),
-            autoFlash(),
-            torch()
+    .flash(SelectorsKt.firstAvailable(      // (optional) similar to how it is done for focus mode, this time for flash
+            FlashSelectorsKt.autoRedEye(),
+            FlashSelectorsKt.autoFlash(),
+            FlashSelectorsKt.torch()
     ))
     .frameProcessor(myFrameProcessor)   // (optional) receives each frame from preview stream
-    .logger(loggers(            // (optional) we want to log camera events in 2 places at once
-            logcat(),           // ... in logcat
-            fileLogger(this)    // ... and to file
+    .logger(LoggersKt.loggers(            // (optional) we want to log camera events in 2 places at once
+            LoggersKt.logcat(),           // ... in logcat
+            LoggersKt.fileLogger(this)    // ... and to file
     ))
     .build();
 ```
