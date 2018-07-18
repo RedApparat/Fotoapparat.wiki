@@ -6,8 +6,8 @@ To configure `Fotoapparat` instance:
 Fotoapparat
     .with(context)  
     .into(cameraView)           // view which will draw the camera preview
-    .previewScaleType(ScaleType.CENTER_CROP)  // we want the preview to fill the view  
-    .photoSize(ResolutionSelectorsKt.highestResolution())   // we want to have the biggest photo possible
+    .previewScaleType(ScaleType. CenterCrop)  // we want the preview to fill the view  
+    .photoResolution(ResolutionSelectorsKt.highestResolution())   // we want to have the biggest photo possible
     .lensPosition(LensPositionSelectorsKt.back())       // we want back camera
     .focusMode(SelectorsKt.firstAvailable(  // (optional) use the first focus mode which is supported by device
             FocusModeSelectorsKt. continuousFocusPicture(),
